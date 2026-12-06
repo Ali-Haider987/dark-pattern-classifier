@@ -1,0 +1,174 @@
+====================================================================== 
+1. DATASET INFORMATION
+ ======================================================================
+Shape: (1792, 7)
+
+Columns / dtypes:
+ Pattern String       str
+Comment              str
+Pattern Category     str
+Pattern Type         str
+Where in website?    str
+Deceptive?           str
+Website Page         str
+
+Input text column : Pattern String
+Target column     : Pattern Category
+
+Missing values per column:
+ Pattern String       292
+Comment               19
+Pattern Category       0
+Pattern Type           0
+Where in website?      0
+Deceptive?             0
+Website Page           0
+
+Fully duplicated rows        : 1
+Duplicated Pattern Strings   : 625 (counting rows with text only: 334 )
+
+Class distribution (raw, all rows):
+ Pattern Category
+Scarcity         679
+Urgency          481
+Social Proof     325
+Misdirection     270
+Obstruction       31
+Forced Action      6
+
+====================================================================== 
+2. ROW-LEVEL CLEANING
+ ======================================================================
+Dropped 292 rows with missing text      -> 1500 left
+Dropped 686 duplicate texts (after cleaning) -> 814 left
+Dropped classes with < 10 samples (cannot be learned/evaluated): ['Forced Action']
+
+Negative (normal text) samples available: 1147; using 1147
+
+Final dataset: 1957 samples, 6 classes
+Pattern Category
+Not Dark Pattern    1147
+Social Proof         273
+Scarcity             180
+Urgency              173
+Misdirection         157
+Obstruction           27
+
+Words per text:
+ count    1957.0
+mean        7.9
+std        12.0
+min         1.0
+25%         3.0
+50%         5.0
+75%         9.0
+max       145.0
+
+====================================================================== 
+3. PREPROCESSING EXPERIMENT (stop-words)
+ ======================================================================
+remove_stopwords=False  CV macro-F1 = 0.9161 (+/- 0.0169)
+remove_stopwords=True   CV macro-F1 = 0.9201 (+/- 0.0197)
+
+====================================================================== 
+4. SPLIT
+ ======================================================================
+Train: 1565   Test: 392  (stratified 80/20)
+Test class counts:
+ Pattern Category
+Not Dark Pattern    230
+Social Proof         55
+Scarcity             36
+Urgency              35
+Misdirection         31
+Obstruction           5
+
+====================================================================== 
+5. TRAINING + HYPER-PARAMETER TUNING (5-fold CV, scoring = macro-F1)
+ ======================================================================
+
+--- Multinomial Naive Bayes ---
+best params: {'clf__alpha': 0.1, 'tfidf__min_df': 2}
+                  precision    recall  f1-score   support
+
+    Misdirection      0.950     0.613     0.745        31
+Not Dark Pattern      0.952     0.957     0.954       230
+     Obstruction      0.833     1.000     0.909         5
+        Scarcity      0.921     0.972     0.946        36
+    Social Proof      0.909     0.909     0.909        55
+         Urgency      0.786     0.943     0.857        35
+
+        accuracy                          0.923       392
+       macro avg      0.892     0.899     0.887       392
+    weighted avg      0.927     0.923     0.921       392
+
+
+--- Logistic Regression ---
+best params: {'clf__C': 50, 'tfidf__min_df': 1}
+                  precision    recall  f1-score   support
+
+    Misdirection      1.000     0.613     0.760        31
+Not Dark Pattern      0.958     0.983     0.970       230
+     Obstruction      0.833     1.000     0.909         5
+        Scarcity      0.972     0.972     0.972        36
+    Social Proof      0.963     0.945     0.954        55
+         Urgency      0.854     1.000     0.921        35
+
+        accuracy                          0.949       392
+       macro avg      0.930     0.919     0.914       392
+    weighted avg      0.952     0.949     0.946       392
+
+
+--- Linear SVM ---
+best params: {'clf__C': 5, 'tfidf__min_df': 1}
+                  precision    recall  f1-score   support
+
+    Misdirection      1.000     0.613     0.760        31
+Not Dark Pattern      0.950     0.991     0.970       230
+     Obstruction      0.833     1.000     0.909         5
+        Scarcity      1.000     0.944     0.971        36
+    Social Proof      0.981     0.945     0.963        55
+         Urgency      0.875     1.000     0.933        35
+
+        accuracy                          0.952       392
+       macro avg      0.940     0.916     0.918       392
+    weighted avg      0.955     0.952     0.949       392
+
+
+--- Decision Tree ---
+best params: {'clf__max_depth': None, 'tfidf__min_df': 2}
+                  precision    recall  f1-score   support
+
+    Misdirection      0.704     0.613     0.655        31
+Not Dark Pattern      0.940     0.952     0.946       230
+     Obstruction      1.000     1.000     1.000         5
+        Scarcity      1.000     0.917     0.957        36
+    Social Proof      0.911     0.927     0.919        55
+         Urgency      0.868     0.943     0.904        35
+
+        accuracy                          0.918       392
+       macro avg      0.904     0.892     0.897       392
+    weighted avg      0.917     0.918     0.917       392
+
+
+====================================================================== 
+6. MODEL COMPARISON
+ ======================================================================
+                  Model  CV macro-F1 (train)  Test Accuracy  Precision (macro)  Recall (macro)  F1 (macro)  Precision (weighted)  Recall (weighted)  F1 (weighted)
+    Logistic Regression               0.9317         0.9490             0.9300          0.9189      0.9144                0.9522             0.9490         0.9462
+             Linear SVM               0.9297         0.9515             0.9399          0.9157      0.9178                0.9547             0.9515         0.9486
+Multinomial Naive Bayes               0.9108         0.9235             0.8919          0.8989      0.8868                0.9268             0.9235         0.9215
+          Decision Tree               0.8443         0.9184             0.9038          0.8920      0.8968                0.9170             0.9184         0.9171
+
+BEST MODEL (highest CV macro-F1): Logistic Regression
+Reloaded model accuracy on test: 0.949
+
+Top features per class:
+Misdirection: no, no thanks, thanks, save, want, subscribe save, compare at, also, don, ll
+Not Dark Pattern: cookies, remotes, all, view, hair, products, new in, read, back, to compare
+Obstruction: cancel, membership, at, your, you, may, or, emailtoken, any, numtoken numtoken
+Scarcity: left, stock, demand, only, fast, only numtoken, in stock, availability, high demand, available
+Social Proof: purchased, bought, numtoken, in, someone, ago, people, numtoken people, just, from
+Urgency: numtoken, numtoken numtoken, limited time, time, ends, limited, sale, off, numtoken off, for
+
+Done. Files saved in models/ and outputs/

@@ -1,0 +1,5 @@
+Model,CV macro-F1 (train),Test Accuracy,Precision (macro),Recall (macro),F1 (macro),Precision (weighted),Recall (weighted),F1 (weighted),Best params
+Logistic Regression,0.9317,0.949,0.93,0.9189,0.9144,0.9522,0.949,0.9462,"{'clf__C': 50, 'tfidf__min_df': 1}"
+Linear SVM,0.9297,0.9515,0.9399,0.9157,0.9178,0.9547,0.9515,0.9486,"{'clf__C': 5, 'tfidf__min_df': 1}"
+Multinomial Naive Bayes,0.9108,0.9235,0.8919,0.8989,0.8868,0.9268,0.9235,0.9215,"{'clf__alpha': 0.1, 'tfidf__min_df': 2}"
+Decision Tree,0.8443,0.9184,0.9038,0.892,0.8968,0.917,0.9184,0.9171,"{'clf__max_depth': None, 'tfidf__min_df': 2}"

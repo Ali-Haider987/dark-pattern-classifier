@@ -1,0 +1,55 @@
+{
+  "best_model": "Logistic Regression",
+  "classes": [
+    "Misdirection",
+    "Not Dark Pattern",
+    "Obstruction",
+    "Scarcity",
+    "Social Proof",
+    "Urgency"
+  ],
+  "n_train": 1565,
+  "n_test": 392,
+  "metrics": {
+    "Logistic Regression": {
+      "CV macro-F1 (train)": 0.9317,
+      "Test Accuracy": 0.949,
+      "Precision (macro)": 0.93,
+      "Recall (macro)": 0.9189,
+      "F1 (macro)": 0.9144,
+      "Precision (weighted)": 0.9522,
+      "Recall (weighted)": 0.949,
+      "F1 (weighted)": 0.9462
+    },
+    "Linear SVM": {
+      "CV macro-F1 (train)": 0.9297,
+      "Test Accuracy": 0.9515,
+      "Precision (macro)": 0.9399,
+      "Recall (macro)": 0.9157,
+      "F1 (macro)": 0.9178,
+      "Precision (weighted)": 0.9547,
+      "Recall (weighted)": 0.9515,
+      "F1 (weighted)": 0.9486
+    },
+    "Multinomial Naive Bayes": {
+      "CV macro-F1 (train)": 0.9108,
+      "Test Accuracy": 0.9235,
+      "Precision (macro)": 0.8919,
+      "Recall (macro)": 0.8989,
+      "F1 (macro)": 0.8868,
+      "Precision (weighted)": 0.9268,
+      "Recall (weighted)": 0.9235,
+      "F1 (weighted)": 0.9215
+    },
+    "Decision Tree": {
+      "CV macro-F1 (train)": 0.8443,
+      "Test Accuracy": 0.9184,
+      "Precision (macro)": 0.9038,
+      "Recall (macro)": 0.892,
+      "F1 (macro)": 0.8968,
+      "Precision (weighted)": 0.917,
+      "Recall (weighted)": 0.9184,
+      "F1 (weighted)": 0.9171
+    }
+  }
+}

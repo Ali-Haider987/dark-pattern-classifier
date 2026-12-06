@@ -1,0 +1,6 @@
+Misdirection: no, no thanks, thanks, save, want, subscribe save, compare at, also, don, ll
+Not Dark Pattern: cookies, remotes, all, view, hair, products, new in, read, back, to compare
+Obstruction: cancel, membership, at, your, you, may, or, emailtoken, any, numtoken numtoken
+Scarcity: left, stock, demand, only, fast, only numtoken, in stock, availability, high demand, available
+Social Proof: purchased, bought, numtoken, in, someone, ago, people, numtoken people, just, from
+Urgency: numtoken, numtoken numtoken, limited time, time, ends, limited, sale, off, numtoken off, for
