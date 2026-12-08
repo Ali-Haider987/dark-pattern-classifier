@@ -2,8 +2,8 @@
 
 Classifies text found on e-commerce websites into the type of **dark pattern** it uses.
 
-**Live app:** `<paste your Streamlit link here>`
-**GitHub:** `<paste your repo link here>`
+**Live app:** `https://dark-pattern-classifier-7ynbef6azgev2tvd7adgmy.streamlit.app/`
+**GitHub:** `https://github.com/Ali-Haider987/dark-pattern-classifier`
 
 ## Dataset
 Two sources are combined:
